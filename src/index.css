@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+
+    --primary: 1 63% 49%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 18%;
+
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 15 78% 51%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 1 63% 49%;
+
+    --radius: 0.5rem;
+
+    /* Custom industrial tokens */
+    --steel: 210 10% 58%;
+    --steel-light: 0 0% 96%;
+    /* AIC charcoal-purple #383445 */
+    --navy: 249 13% 23%;
+    --navy-deep: 249 18% 13%;
+    --navy-light: 249 11% 32%;
+    --industrial-orange: 15 78% 51%;
+    --industrial-orange-foreground: 0 0% 100%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    background-color: #ffffff;
+    color: #2f2f2f;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* AIC charcoal-purple #383445 — Navbar, Footer, CTA sections */
+  .industrial-gradient {
+    background-color: #383445;
+  }
+
+  /* AIC light gray #F1F1F1 — alternating content sections */
+  .steel-gradient {
+    background-color: #f1f1f1;
+  }
+
+  /* Hero dark overlay — strong on left for text readability, fades right */
+  .hero-overlay {
+    background: linear-gradient(
+      105deg,
+      rgba(32, 32, 32, 0.90) 0%,
+      rgba(32, 32, 32, 0.60) 55%,
+      rgba(32, 32, 32, 0.15) 100%
+    );
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.18);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  /* Brand red → orange-red gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, #CC312F 0%, #E94F1D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Orange accent banner — #E94F1D */
+  .accent-banner {
+    background-color: #E94F1D;
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up-delay {
+    animation: slideUp 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-up-delay-2 {
+    animation: slideUp 0.6s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
